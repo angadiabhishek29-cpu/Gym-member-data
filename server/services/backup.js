@@ -2,7 +2,9 @@ const path = require('path');
 const fs = require('fs');
 const { getTodayStr } = require('../utils/dates');
 
-const BACKUP_DIR = path.join(__dirname, '..', 'backups');
+const BACKUP_DIR = process.env.VERCEL
+  ? '/tmp/gymdesk-backups'
+  : path.join(__dirname, '..', 'backups');
 
 async function createDatabaseBackup(db, backupDir = BACKUP_DIR) {
   if (!fs.existsSync(backupDir)) {

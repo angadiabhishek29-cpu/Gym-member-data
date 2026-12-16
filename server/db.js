@@ -4,7 +4,7 @@ const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
 const { getTodayStr, addDays } = require('./utils/dates');
 
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.VERCEL ? '/tmp' : path.join(__dirname, 'data');
 const DB_PATH = process.env.GYMDESK_DB_PATH || path.join(DATA_DIR, 'gymdesk.db');
 
 if (!fs.existsSync(path.dirname(DB_PATH))) {

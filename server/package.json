@@ -3,6 +3,9 @@
   "version": "2.0.0",
   "description": "GymDesk Multi-Owner Backend API, Email OTP & Scheduler",
   "main": "index.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",

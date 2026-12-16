@@ -887,4 +887,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createApp };
+const serverlessApp = createApp(defaultDb);
+serverlessApp.createApp = createApp;
+module.exports = serverlessApp;
