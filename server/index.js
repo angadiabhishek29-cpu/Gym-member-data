@@ -865,13 +865,16 @@ function createApp(db = defaultDb, { disableRateLimit = false } = {}) {
     res.send('\uFEFF' + lines.join('\r\n'));
   });
 
-  // Serve built frontend in production if present
+  // Serve built frontend in production if present (supports both repo-root and server-root deployments)
   const clientDist = path.join(__dirname, '..', 'client', 'dist');
-  if (fs.existsSync(clientDist)) {
-    app.use(express.static(clientDist));
+  const serverPublic = path.join(__dirname, 'public');
+  const staticDir = fs.existsSync(clientDist) ? clientDist : fs.existsSync(serverPublic) ? serverPublic : null;
+
+  if (staticDir) {
+    app.use(express.static(staticDir));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api')) return next();
-      return res.sendFile(path.join(clientDist, 'index.html'));
+      return res.sendFile(path.join(staticDir, 'index.html'));
     });
   } else {
     app.get('/', (_req, res) => {

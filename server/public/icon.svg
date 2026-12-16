@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#0f172a"/>
+  <path d="M26 52h12v24H26zM90 52h12v24H90zM16 58h10v12H16zM102 58h10v12h-10zM38 60h52v8H38z" fill="#10b981"/>
+  <text x="64" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#f8fafc">GYMDESK</text>
+</svg>
