@@ -873,6 +873,14 @@ function createApp(db = defaultDb, { disableRateLimit = false } = {}) {
       if (req.path.startsWith('/api')) return next();
       return res.sendFile(path.join(clientDist, 'index.html'));
     });
+  } else {
+    app.get('/', (_req, res) => {
+      res.json({
+        ok: true,
+        app: 'GymDesk API',
+        message: 'API is running. To serve the React frontend on Vercel, set Root Directory to empty (repo root).',
+      });
+    });
   }
 
   return app;
