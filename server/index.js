@@ -115,12 +115,16 @@ function createApp(db = defaultDb, { disableRateLimit = false } = {}) {
       return res.status(otpRes.status).json({ error: otpRes.error });
     }
 
-    await sendEmail({
-      to: cleanEmail,
-      subject: 'GymDesk — Verify Your Email Address',
-      text: `Your GymDesk email verification OTP is: ${otpRes.code}. It expires in 5 minutes.`,
-      html: `<p>Your GymDesk email verification OTP is: <strong style="font-size:20px;">${otpRes.code}</strong></p><p>It expires in 5 minutes.</p>`,
-    });
+    try {
+      await sendEmail({
+        to: cleanEmail,
+        subject: 'GymDesk — Verify Your Email Address',
+        text: `Your GymDesk email verification OTP is: ${otpRes.code}. It expires in 5 minutes.`,
+        html: `<p>Your GymDesk email verification OTP is: <strong style="font-size:20px;">${otpRes.code}</strong></p><p>It expires in 5 minutes.</p>`,
+      });
+    } catch (err) {
+      return res.status(500).json({ error: `Could not send OTP email: ${err.message}` });
+    }
 
     res.status(201).json({
       ok: true,
@@ -201,12 +205,16 @@ function createApp(db = defaultDb, { disableRateLimit = false } = {}) {
       return res.status(otpRes.status).json({ error: otpRes.error });
     }
 
-    await sendEmail({
-      to: user.email,
-      subject: 'GymDesk — Your Login OTP',
-      text: `Your GymDesk login OTP is: ${otpRes.code}. It expires in 5 minutes.`,
-      html: `<p>Your GymDesk login OTP is: <strong style="font-size:20px;">${otpRes.code}</strong></p><p>It expires in 5 minutes.</p>`,
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        subject: 'GymDesk — Your Login OTP',
+        text: `Your GymDesk login OTP is: ${otpRes.code}. It expires in 5 minutes.`,
+        html: `<p>Your GymDesk login OTP is: <strong style="font-size:20px;">${otpRes.code}</strong></p><p>It expires in 5 minutes.</p>`,
+      });
+    } catch (err) {
+      return res.status(500).json({ error: `Could not send login OTP email: ${err.message}` });
+    }
 
     res.json({
       ok: true,
@@ -233,12 +241,16 @@ function createApp(db = defaultDb, { disableRateLimit = false } = {}) {
       return res.status(otpRes.status).json({ error: otpRes.error });
     }
 
-    await sendEmail({
-      to: user.email,
-      subject: 'GymDesk — Your New OTP',
-      text: `Your GymDesk OTP is: ${otpRes.code}. It expires in 5 minutes.`,
-      html: `<p>Your GymDesk OTP is: <strong style="font-size:20px;">${otpRes.code}</strong></p><p>It expires in 5 minutes.</p>`,
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        subject: 'GymDesk — Your New OTP',
+        text: `Your GymDesk OTP is: ${otpRes.code}. It expires in 5 minutes.`,
+        html: `<p>Your GymDesk OTP is: <strong style="font-size:20px;">${otpRes.code}</strong></p><p>It expires in 5 minutes.</p>`,
+      });
+    } catch (err) {
+      return res.status(500).json({ error: `Could not resend OTP email: ${err.message}` });
+    }
 
     res.json({ ok: true, message: 'A new OTP has been sent to your email.' });
   });
